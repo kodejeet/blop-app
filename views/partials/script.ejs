@@ -1,0 +1,47 @@
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+  crossorigin="anonymous"
+></script>
+
+
+<!-- dark theme toggle -->
+<script>
+  const root = document.documentElement;
+  const themeToggle = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+
+  function getTheme() {
+    return localStorage.getItem("theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  }
+
+  function applyTheme(theme) {
+    root.setAttribute("data-bs-theme", theme);
+    themeIcon.textContent = theme === "dark" ? "light_mode" : "dark_mode";
+    localStorage.setItem("theme", theme);
+  }
+
+  applyTheme(getTheme());
+
+  themeToggle.addEventListener("click", () => {
+    const newTheme = getTheme() === "dark" ? "light" : "dark";
+    applyTheme(newTheme);
+  });
+</script>
+
+
+ <!-- password toggle -->
+<script>
+  const passwordInput = document.getElementById("passwordInput");
+  const passwordIcon = document.getElementById("passwordIcon");
+  const togglePassword = document.getElementById("togglePassword");
+
+  togglePassword.addEventListener("click", () => {
+    const type = passwordInput.type === "password" ? "text" : "password";
+    passwordInput.type = type;
+
+
+    passwordIcon.textContent = type === "password" ? "visibility" : "visibility_off";
+  });
+</script>
