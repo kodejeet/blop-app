@@ -27,7 +27,7 @@ router.post("/signin", async (req, res) => {
 
   console.log("User", user);
 
-  res.redirect("/");
+  res.redirect("/home");
 });
 
 export default router;

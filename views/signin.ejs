@@ -1,53 +1,52 @@
-<div
-  class="d-flex justify-content-center align-items-center"
-  style="min-height: calc(100vh - 70px)"
->
-  <div class="card shadow p-4" style="max-width: 400px; width: 100%">
-    <h3 class="text-center mb-3">Login</h3>
+<!DOCTYPE html>
+<html lang="en">
 
-    <form action="/user/signin" method="post">
-      <div class="mb-3">
-        <label for="emailInput" class="form-label">Email address</label>
-        <input 
-          type="email" 
-          class="form-control" 
-          id="emailInput" 
-          name="email"
-          required
-        />
-        <div class="form-text">
-          We'll never share your email with anyone else.
-        </div>
+<head>
+  <%- include("./partials/head") %>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In</title>
+</head>
+
+<body>
+
+  <%- include("./partials/navbar") %>
+
+    <div class="d-flex justify-content-center align-items-center" style="min-height: calc(100vh - 70px)">
+      <div class="card shadow p-4" style="max-width: 400px; width: 100%">
+        <h3 class="text-center mb-3">Login</h3>
+
+        <form action="/user/signin" method="post">
+          <div class="mb-3">
+            <label for="emailInput" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="emailInput" name="email" required />
+            <div class="form-text">
+              We'll never share your email with anyone else.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <div class="position-relative">
+              <input type="password" class="form-control pe-5" id="passwordInput" name="password" required />
+
+              <span id="togglePassword"
+                class="position-absolute top-50 end-0 translate-middle-y d-flex align-items-center justify-content-center me-2 text-secondary"
+                style="cursor: pointer; height: 100%">
+                <span class="material-symbols-outlined" id="passwordIcon" style="font-size: 22px">
+                  visibility
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+        <p class="text-center mt-3">Don't have an account? <a href="/signup">Create one</a></p>
       </div>
+    </div>
 
-      <div class="mb-3">
-        <label class="form-label">Password</label>
-        <div class="position-relative">
-          <input 
-            type="password" 
-            class="form-control pe-5" 
-            id="passwordInput" 
-            name="password"
-            required
-          />
+    <%- include("./partials/script") %>
+</body>
 
-          <span
-            id="togglePassword"
-            class="position-absolute top-50 end-0 translate-middle-y d-flex align-items-center justify-content-center me-2 text-secondary"
-            style="cursor: pointer; height: 100%"
-          >
-            <span
-              class="material-symbols-outlined"
-              id="passwordIcon"
-              style="font-size: 22px"
-            >
-              visibility
-            </span>
-          </span>
-        </div>
-      </div>
-
-      <button type="submit" class="btn btn-primary w-100">Login</button>
-    </form>
-  </div>
-</div>
+</html>
